@@ -1,0 +1,5 @@
+{
+    "required": ["customer_id", "name", "email", "age"],
+    "numbers": ["customer_id", "age"],
+    "emails": ["email"]
+}

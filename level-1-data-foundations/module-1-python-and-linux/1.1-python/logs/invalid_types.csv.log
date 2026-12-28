@@ -1,0 +1,5 @@
+2026-12-28 08:29:24,035 - INFO - Check required: customer_id, name, email, age
+2026-12-28 08:29:24,035 - INFO - Check numbers: customer_id, age
+2026-12-28 08:29:24,035 - INFO - Check emails: email
+2026-12-28 08:29:24,035 - WARNING - Line 2 rejected: customer_id is not a number: 'ABC'; age is not a number: 'twenty'
+2026-12-28 08:29:24,035 - INFO - JSON output saved successfully.

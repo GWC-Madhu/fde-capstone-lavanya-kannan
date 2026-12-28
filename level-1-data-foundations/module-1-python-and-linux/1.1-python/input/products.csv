@@ -1,0 +1,7 @@
+sku;product;price;stock;supplier_email
+A-001;Keyboard;24.50;12;sales@keys.example
+A-002;Mouse;9.99;40;sales@keys.example
+A-003;Monitor;abc;5;orders@screens.example
+A-004;Webcam;39.00;8;orders@screens.example
+A-005;;15.25;20;sales@keys.example
+A-006;Headset;45.00;7;orders@screens.example
