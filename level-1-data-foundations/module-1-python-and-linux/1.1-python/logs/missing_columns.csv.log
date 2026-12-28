@@ -1,0 +1,5 @@
+2026-12-19 16:27:11,903 - ERROR - Unexpected error: 'age'
+2026-12-19 16:28:55,657 - ERROR - Unexpected error: 'age'
+2026-12-19 16:33:22,706 - ERROR - Missing required columns: age
+2026-12-19 17:13:48,961 - ERROR - Missing required columns: age
+2026-12-19 17:13:51,880 - ERROR - Missing required columns: age

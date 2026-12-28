@@ -1,0 +1,6 @@
+2026-12-19 16:25:47,224 - WARNING - Invalid record found at row 4: {'customer_id': '103', 'name': '', 'email': 'divya@gmail.com', 'age': '28'}
+2026-12-19 16:25:47,224 - WARNING - Invalid record found at row 5: {'customer_id': '104', 'name': 'Kumar', 'email': 'invalid-email', 'age': '35'}
+2026-12-19 16:30:06,989 - WARNING - Invalid record at row 4: {'customer_id': '103', 'name': '', 'email': 'divya@gmail.com', 'age': '28'}
+2026-12-19 16:30:06,989 - WARNING - Invalid record at row 5: {'customer_id': '104', 'name': 'Kumar', 'email': 'invalid-email', 'age': '35'}
+2026-12-19 17:12:22,194 - WARNING - Invalid record at row 4: {'customer_id': '103', 'name': '', 'email': 'divya@gmail.com', 'age': '28'}
+2026-12-19 17:12:22,195 - WARNING - Invalid record at row 5: {'customer_id': '104', 'name': 'Kumar', 'email': 'invalid-email', 'age': '35'}

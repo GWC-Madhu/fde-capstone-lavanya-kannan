@@ -1,0 +1,6 @@
+customer_id,name,email,age
+101,Lavanya,lavanya@gmail.com,32
+102,Arun,arun@gmail.com,30
+103,,divya@gmail.com,28
+104,Kumar,invalid-email,35
+105,Priya,priya@gmail.com,27
