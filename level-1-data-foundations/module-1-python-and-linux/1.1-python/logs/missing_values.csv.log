@@ -1,0 +1,5 @@
+2026-12-28 08:29:23,982 - INFO - Check required: customer_id, name, email, age
+2026-12-28 08:29:23,982 - INFO - Check numbers: customer_id, age
+2026-12-28 08:29:23,982 - INFO - Check emails: email
+2026-12-28 08:29:23,982 - WARNING - Line 2 rejected: name is empty
+2026-12-28 08:29:23,983 - INFO - JSON output saved successfully.

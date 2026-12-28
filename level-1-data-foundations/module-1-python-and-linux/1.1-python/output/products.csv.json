@@ -1,0 +1,30 @@
+[
+    {
+        "sku": "A-001",
+        "product": "Keyboard",
+        "price": 24.5,
+        "stock": 12,
+        "supplier_email": "sales@keys.example"
+    },
+    {
+        "sku": "A-002",
+        "product": "Mouse",
+        "price": 9.99,
+        "stock": 40,
+        "supplier_email": "sales@keys.example"
+    },
+    {
+        "sku": "A-004",
+        "product": "Webcam",
+        "price": 39.0,
+        "stock": 8,
+        "supplier_email": "orders@screens.example"
+    },
+    {
+        "sku": "A-006",
+        "product": "Headset",
+        "price": 45.0,
+        "stock": 7,
+        "supplier_email": "orders@screens.example"
+    }
+]

@@ -1,0 +1,6 @@
+2026-12-28 08:29:23,931 - INFO - Check required: sku, product, price, stock, supplier_email
+2026-12-28 08:29:23,931 - INFO - Check numbers: price, stock
+2026-12-28 08:29:23,931 - INFO - Check emails: supplier_email
+2026-12-28 08:29:23,931 - WARNING - Line 4 rejected: price is not a number: 'abc'
+2026-12-28 08:29:23,931 - WARNING - Line 6 rejected: product is empty
+2026-12-28 08:29:23,932 - INFO - JSON output saved successfully.
