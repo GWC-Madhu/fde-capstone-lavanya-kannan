@@ -1,0 +1,16 @@
+$ python -m scripts.smoke_test
+Run on 30 December 2026, Linux, Python 3.13.18
+
+PASS  GET    /health                 200  Server and database are up
+PASS  GET    /tickets                401  No key
+PASS  POST   /tickets                422  Bad email
+PASS  POST   /tickets                201  Create
+PASS  GET    /tickets?priority=high  200  List
+PASS  GET    /tickets/1              200  Read one
+PASS  PATCH  /tickets/1              200  Close it
+PASS  PATCH  /tickets/1              409  Change a closed ticket
+PASS  DELETE /tickets/1              403  Agent tries to delete
+PASS  DELETE /tickets/1              204  Admin deletes
+PASS  GET    /tickets/1              404  It is gone
+
+All checks passed
