@@ -24,8 +24,17 @@ class TicketCreate(RequestModel):
     priority: Priority = "medium"
 
 
+def describe_update(schema: dict) -> None:
+    """Make /docs match the real rules: send at least one field, and no field has a default."""
+    schema["minProperties"] = 1
+    for field in schema["properties"].values():
+        field.pop("default", None)
+
+
 class TicketUpdate(RequestModel):
     """Every field can be left out. The defaults are never saved: see exclude_unset in the router."""
+
+    model_config = ConfigDict(json_schema_extra=describe_update)
 
     title: Title = ""
     description: Description = ""

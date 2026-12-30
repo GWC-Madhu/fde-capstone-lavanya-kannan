@@ -4,10 +4,11 @@ import os
 import tempfile
 from pathlib import Path
 
+temp_folder = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
 os.environ["AGENT_API_KEY"] = "agent-key-only-for-tests"
 os.environ["ADMIN_API_KEY"] = "admin-key-only-for-tests"
 os.environ["CORS_ORIGINS"] = '["http://localhost:3000"]'
-os.environ["DATABASE_URL"] = f"sqlite:///{(Path(tempfile.mkdtemp()) / 'test.db').as_posix()}"
+os.environ["DATABASE_URL"] = f"sqlite:///{(Path(temp_folder.name) / 'test.db').as_posix()}"
 
 import pytest
 from fastapi.testclient import TestClient
@@ -15,6 +16,14 @@ from sqlmodel import SQLModel
 
 from app.database import engine
 from app.main import app
+
+
+@pytest.fixture(scope="session", autouse=True)
+def remove_temp_folder():
+    """After the last test, close the database and delete its folder."""
+    yield
+    engine.dispose()  # Windows cannot delete a file that is still open
+    temp_folder.cleanup()
 
 
 @pytest.fixture

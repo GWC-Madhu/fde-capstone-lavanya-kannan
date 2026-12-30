@@ -1,4 +1,7 @@
+from datetime import datetime, timezone
+
 import pytest
+from sqlalchemy.exc import OperationalError
 
 from app.database import get_session
 from app.main import app
@@ -37,13 +40,17 @@ def test_empty_list_is_200(client, agent):
     assert response.json()["items"] == []
 
 
-def test_patch_changes_only_what_was_sent(client, agent, ticket):
+def test_patch_changes_only_what_was_sent(client, agent, ticket, monkeypatch):
+    # A fixed time, so the test does not depend on how fast the computer is.
+    later = datetime(2099, 1, 1, tzinfo=timezone.utc)
+    monkeypatch.setattr("app.routers.tickets.utc_now", lambda: later)
     response = client.patch(f"/tickets/{ticket['id']}", json={"priority": "urgent"}, headers=agent)
     body = response.json()
     assert response.status_code == 200
     assert body["priority"] == "urgent"
     assert body["title"] == ticket["title"]
-    assert body["updated_at"] > ticket["updated_at"]
+    assert body["created_at"] == ticket["created_at"]
+    assert body["updated_at"] == "2099-01-01T00:00:00Z"
 
 
 def test_closed_ticket_must_be_reopened_first(client, agent, ticket):
@@ -119,10 +126,49 @@ def test_missing_ticket_is_404(client, admin, method):
     assert client.request(method, "/tickets/99", json=body, headers=admin).status_code == 404
 
 
+@pytest.mark.parametrize("body", [
+    '{"title": NaN}',                 # not a real JSON value
+    '{"title": "broken \\ud800 text"}',  # half of a character
+    '{"broken \\ud800 field": 1}',
+    '{not json',
+])
+def test_strange_body_is_422_and_not_500(client, agent, body):
+    headers = {**agent, "Content-Type": "application/json"}
+    assert client.post("/tickets", content=body, headers=headers).status_code == 422
+
+
+def test_422_names_every_wrong_field_but_not_the_values(client, agent, caplog):
+    body = {**GOOD, "customer_email": "private-text", "priority": "very high"}
+    response = client.post("/tickets", json=body, headers=agent)
+    fields = [problem["loc"][-1] for problem in response.json()["detail"]]
+    assert fields == ["customer_email", "priority"]
+    assert "private-text" not in response.text + caplog.text
+    assert "customer_email" in caplog.text
+
+
 # --- The app around the endpoints ---
+
+def test_docs_show_no_defaults_for_patch(client):
+    schema = client.get("/openapi.json").json()["components"]["schemas"]["TicketUpdate"]
+    assert schema["minProperties"] == 1
+    assert all("default" not in field for field in schema["properties"].values())
+
 
 def test_health_needs_no_key(client):
     assert client.get("/health").status_code == 200
+
+
+def test_health_is_503_when_the_database_is_down(client):
+    class BrokenSession:
+        def exec(self, query):
+            raise OperationalError("SELECT 1", {}, Exception("no connection"))
+
+    app.dependency_overrides[get_session] = BrokenSession
+    try:
+        response = client.get("/health")
+    finally:
+        app.dependency_overrides.clear()
+    assert response.status_code == 503
 
 
 def test_cors_allows_only_our_website(client):

@@ -17,10 +17,11 @@ router = APIRouter(
     responses={401: {"description": "Missing or wrong API key"}},
 )
 
+UNREADABLE = {400: {"description": "The body cannot be read"}}
 NOT_FOUND = {404: {"description": "Ticket not found"}}
 
 
-@router.post("", status_code=201, response_model=TicketOut)
+@router.post("", status_code=201, response_model=TicketOut, responses=UNREADABLE)
 def create_ticket(data: TicketCreate, caller: CallerDep, session: SessionDep, response: Response):
     ticket = Ticket(**data.model_dump(), created_by=caller.name)
     session.add(ticket)
@@ -58,7 +59,7 @@ def read_ticket(ticket: TicketDep):
 @router.patch(
     "/{ticket_id}",
     response_model=TicketOut,
-    responses={**NOT_FOUND, 409: {"description": "The ticket is closed"}},
+    responses={**UNREADABLE, **NOT_FOUND, 409: {"description": "The ticket is closed"}},
 )
 def update_ticket(data: TicketUpdate, ticket: TicketDep, session: SessionDep):
     changes = data.model_dump(exclude_unset=True)  # only the fields the client really sent

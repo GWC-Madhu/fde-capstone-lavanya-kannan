@@ -6,7 +6,7 @@ Capstone work for **fde-capstone-lavanya-kannan** - 2.1-fastapi-and-rest-apis
 
 - [x] Complete assignment
 - [x] Add notes
-- [ ] Submit for review
+- [x] Submit for review
 
 ## What it does
 
@@ -18,9 +18,11 @@ Help desk products such as Zendesk and Freshdesk offer an API like this. The web
 
 ## Run it
 
-Needs Python 3.10 or later. Run every command from the project folder.
+Needs Python 3.10 or later. Run every command from this topic's folder.
 
 ```bash
+git clone https://github.com/GWC-Madhu/fde-capstone-lavanya-kannan
+cd fde-capstone-lavanya-kannan/level-1-data-foundations/module-2-modern-apis/2.1-fastapi-and-rest-apis
 pip install -r requirements.txt
 python scripts/create_env.py             # makes .env with two random keys
 python -m uvicorn app.main:app --reload  # starts the server
@@ -32,7 +34,7 @@ In a second terminal:
 
 ```bash
 python -m scripts.smoke_test   # calls every route of the running server
-python -m pytest               # 42 tests, no server needed
+python -m pytest               # 49 tests, no server needed
 ```
 
 ## Endpoints
@@ -44,9 +46,20 @@ python -m pytest               # 42 tests, no server needed
 | Read one | `GET /tickets/{ticket_id}` | 200 | Agent, admin | 401, 404, 422 |
 | Change | `PATCH /tickets/{ticket_id}` | 200 | Agent, admin | 401, 404, 409, 422 |
 | Delete | `DELETE /tickets/{ticket_id}` | 204 | Admin | 401, 403, 404, 422 |
-| Health check | `GET /health` | 200 | Anyone | 500 |
+| Health check | `GET /health` | 200 | Anyone | 503 |
+
+A body that cannot be read at all gives 400. An unexpected bug gives a short 500 reply.
 
 The list can be filtered and paged: `/tickets?status=open&priority=high&limit=20&offset=0`.
+
+## Result
+
+The syllabus asks for two things. Both are checked on the running server, and the full output is in `results/smoke-test.txt`.
+
+| Done when | How it is checked |
+|---|---|
+| Correct status codes on every route | `scripts/smoke_test.py` calls all 6 routes: 11 of 11 checks passed |
+| Bad input rejected with 422 | 22 test cases with bad input in `tests/test_tickets.py` |
 
 ## Files
 
@@ -61,6 +74,7 @@ The list can be filtered and paged: `/tickets?status=open&priority=high&limit=20
 | `app/routers/tickets.py` | The five ticket endpoints |
 | `scripts/create_env.py` | Makes the `.env` file |
 | `scripts/smoke_test.py` | Checks every route of a running server |
+| `results/smoke-test.txt` | Saved output of the smoke test |
 | `tests/` | Automatic tests with their own temporary database |
 
 ## Syllabus topics
@@ -80,6 +94,7 @@ The list can be filtered and paged: `/tickets?status=open&priority=high&limit=20
 - **A closed ticket must be reopened before it is changed.** Otherwise the API replies 409.
 - **PATCH and no PUT.** An agent usually changes one thing, and a PUT that leaves out a field would reset it.
 - **No secrets in the code.** The app does not start without its keys, and `.gitignore` keeps `.env` out of Git.
+- **A 422 reply names the wrong fields, not the values.** The server log shows the same reasons, so customer data stays out of the log.
 - **An unexpected error gives a short 500 reply.** The details go only to the log, with a request id to find them.
 
 ## Limits
